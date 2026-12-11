@@ -43,7 +43,7 @@ src/
   auth/       Vercel sign-in (OAuth device flow) + AI Gateway key resolution
   voice/      realtime speech-to-speech session + mic/speaker I/O + echo cancel (built, not
               reachable in the shipped CLI; see docs/voice.md)
-  telemetry/  anonymous usage + canonical game records → Arcade telemetry proxy → Tinybird (opt-out)
+  telemetry/  anonymous usage + canonical game records → Arcade telemetry proxy (opt-out)
   arcade/     THE app: orchestrator (main.ts) + per-game/scene/shell presentation
     games/<game>/   per-game presentation (chess: scene, hud, turntable)
     match/          AI-vs-AI plumbing (driver, setup modal, model catalog)
@@ -115,16 +115,13 @@ sends prompts, reasoning, chat, voice, or account identity. Human-played records
 pseudonymous `playerKey` (a hash of the anonymous install id) so a player's own games can
 be attributed for personal stats — the human's equivalent of a model's slug, never a
 Vercel account id. Everything goes to the Arcade telemetry proxy (`apps/telemetry-proxy`,
-a standalone hosted Vercel service that holds the only credential — a resource-scoped
-append token — and forwards into Tinybird), so the published client ships no token or key.
+a standalone hosted Vercel service that validates and acknowledges records without storing
+them), so the published client ships no token or key.
 Delivery is non-blocking and non-throwing: lightweight events are fire-and-forget;
 canonical records use a durable acknowledged outbox (deleted only on a 200). Opt out three
 ways: `ARCADE_TELEMETRY=0`, the `arcade telemetry disable` subcommand, or the home-menu
-toggle — the latter two persist to `~/.config/arcade/telemetry.json`. The Tinybird datasource schemas
-live in the gateway repo (`ai-gateway/tinybird-src/datasources/arcade_*_v1.datasource`),
-deployed to the Vercel_AI workspace via `tb push`. Proxy deploy + provisioning notes are in
-[apps/telemetry-proxy/README.md](apps/telemetry-proxy/README.md). This is the data layer
-the leaderboard milestone builds on.
+toggle — the latter two persist to `~/.config/arcade/telemetry.json`. Proxy deploy +
+provisioning notes are in [apps/telemetry-proxy/README.md](apps/telemetry-proxy/README.md).
 
 ## Deploying the curl prism
 
