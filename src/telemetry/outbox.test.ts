@@ -71,8 +71,8 @@ test('outbox posts to the record-type route with no auth header and removes only
     await outbox.drain();
     assert.equal(outbox.queuedCount(), 0);
     assert.equal(calls.length, 1);
-    // Plain route (no Tinybird wait=true query), no client credential — the proxy is
-    // the trust boundary and only 200 means the downstream write was acknowledged.
+    // Plain route, no client credential — the proxy is the trust boundary and only
+    // 200 means the record was acknowledged.
     assert.equal(calls[0].url, MATCH_ENDPOINT);
     const headers = calls[0].init?.headers as Record<string, string>;
     assert.equal(headers.Authorization, undefined);

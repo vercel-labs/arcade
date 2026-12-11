@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Arcade telemetry proxy — validates and forwards anonymous gameplay records into Tinybird; holds the only credential so the published CLI ships none.",
+  "description": "Arcade telemetry proxy — validates and acknowledges anonymous gameplay records without storing them, so the published CLI ships no credentials.",
   "engines": {
     "node": ">=20"
   },
