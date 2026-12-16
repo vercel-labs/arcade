@@ -1,7 +1,7 @@
 // Landing page for the proxy root (and any non-ingest path). The three /v1/* ingest
 // routes are matched first; everything else falls through here so a browser hitting
 // arcade-telemetry.vercel.app sees a transparency page instead of a 404. It states
-// exactly what the proxy forwards and what it never collects — the privacy story the
+// exactly what the proxy accepts and what it never collects — the privacy story the
 // CLI makes, served from the trust boundary itself. Content-negotiated like the prism:
 // a browser gets HTML, curl/others get plain text. No deps, no downstream calls.
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -22,8 +22,8 @@ function textPage(): string {
     '================',
     '',
     'Anonymous telemetry proxy for Arcade — a terminal ASCII arcade of AI-vs-AI games.',
-    'It validates gameplay records and forwards them to Tinybird to power a public model',
-    'leaderboard. The published CLI ships no credentials; this proxy is the trust boundary.',
+    'It validates gameplay records and acknowledges them. Records are not stored.',
+    'The published CLI ships no credentials; this proxy is the trust boundary.',
     '',
     `Never collected: ${NEVER}.`,
     '',
@@ -76,7 +76,7 @@ function htmlPage(): string {
   <div id="card">
     <h1>Arcade Telemetry</h1>
     <p class="tag">the anonymous telemetry proxy for <a href="${REPO}">Arcade</a> — a terminal ASCII arcade of AI-vs-AI games</p>
-    <p>This endpoint validates anonymous gameplay records and forwards them to power a public model leaderboard. The published CLI ships <b>no credentials</b>; this proxy is the trust boundary that re-checks every record and holds the only append token.</p>
+    <p>This endpoint validates anonymous gameplay records and acknowledges them. Records are not stored. The published CLI ships <b>no credentials</b>; this proxy is the trust boundary that re-checks every record.</p>
     <div class="never">Never collected: <b>${NEVER}</b>.</div>
     <div class="lbl">Endpoints</div>
     <table>${rows}</table>

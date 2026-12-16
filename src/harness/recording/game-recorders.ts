@@ -55,7 +55,7 @@ export function isIslandersCheckpointAction(actionCount: number): boolean {
   const bucket = Math.floor(actionCount / ISLANDERS_CHECKPOINT_INTERVAL_ACTIONS);
   return (bucket & (bucket - 1)) === 0;
 }
-// One Islanders game is one Tinybird row. Bound live sessions so even an intentionally
+// One Islanders game is one record. Bound live sessions so even an intentionally
 // non-progressing table remains below the existing sub-1MB canonical-record contract.
 
 function sameController(a: ControllerAssignment, b: RecorderController): boolean {
