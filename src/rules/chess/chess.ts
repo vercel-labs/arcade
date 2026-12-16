@@ -137,7 +137,9 @@ export class ChessState implements GameState<Move> {
   // missing promotion "=", wrong case, "0-0" for castling — but only when it
   // resolves to a UNIQUE legal move. Genuinely ambiguous under-specified input
   // (e.g. "Nd7" when two knights reach d7) returns null so the caller re-prompts.
+  // Security: reject oversized inputs to prevent potential DoS.
   actionFromString(s: string): Move | null {
+    if (s.length > 64) return null; // strict length limit for security
     const cleaned = s.trim().replace(/^\d+\.+\s*/, ''); // drop a leading move number ("1." / "2...")
     const uci = cleaned.toLowerCase();
     const san = cleaned.replace(/[+#!?]/g, '');
@@ -164,7 +166,9 @@ export class ChessState implements GameState<Move> {
   // Captures (even own pieces), moving into check, non-L knight hops, etc. are all
   // allowed — applyMove just trusts the Move. null only when nothing can be parsed
   // (no destination, or no such piece exists to move).
+  // Security: reject oversized inputs.
   actionFromStringLoose(s: string): Move | null {
+    if (s.length > 64) return null;
     const color = this.board.turn;
     const sq = this.board.squares;
     const cleaned = s.trim().replace(/^\d+\.+\s*/, '').replace(/[+#!?]/g, '').trim();
